@@ -11,7 +11,6 @@ import org.springframework.web.servlet.NoHandlerFoundException;
 import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.UUID;
 
 @ControllerAdvice
 public class GlobalExceptionHandler {
@@ -49,7 +48,7 @@ public class GlobalExceptionHandler {
     public ResponseEntity<Map<String, Object>> handleNoHandlerFoundException(NoHandlerFoundException exception) {
         Map<String, Object> response = new HashMap<>();
         response.put("timestamp", LocalDateTime.now());
-        response.put("correlationId", UUID.randomUUID().toString());
+        response.put("correlationId", MDC.get("correlationId"));
         response.put("errorCode", HttpStatus.NOT_FOUND.value());
         response.put("message", exception.getMessage());
         response.put("details", "No API available for this handle: " + exception.getRequestURL());
