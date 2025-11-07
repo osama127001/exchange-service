@@ -33,7 +33,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 
-public class BaseIntegrationTest {
+public class BaseUnitTest {
 
     @Value("app.user.name1")
     private String username1;
